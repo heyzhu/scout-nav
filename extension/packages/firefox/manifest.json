@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "斥候 · 书签回传",
+  "short_name": "斥候书签",
+  "version": "0.4.3",
+  "description": "把当前浏览器 Profile 的书签回传到斥候导航服务端，支持增量同步与定时同步。",
+  "permissions": [
+    "bookmarks",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "scripts": [
+      "sw.js"
+    ]
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "斥候 · 书签回传",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "scout-bookmarks@scout-nav.local",
+      "strict_min_version": "115.0"
+    }
+  }
+}

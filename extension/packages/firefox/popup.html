@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>斥候 · 书签回传</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="brand">
+      <div class="brand-mark">斥</div>
+      <div class="brand-name">斥候 · 书签回传</div>
+    </div>
+
+    <!-- 三步引导：首次打开显示，可跳过 -->
+    <div id="guide" class="guide" hidden>
+      <div class="guide-line">
+        <span id="guide-step" class="guide-badge"></span>
+        <span id="guide-text" class="guide-text"></span>
+      </div>
+      <div class="guide-actions">
+        <button id="guide-prev" class="btn btn-small">上一步</button>
+        <button id="guide-next" class="btn btn-primary btn-small">下一步</button>
+        <button id="guide-skip" class="link">跳过引导</button>
+      </div>
+      <div id="guide-result" class="status" hidden></div>
+    </div>
+
+    <section class="card">
+      <h2 class="card-title">服务端</h2>
+      <div class="row">
+        <input id="serverUrl" class="text grow" placeholder="http://域名:18080" />
+      </div>
+      <div class="row" style="margin-top:8px">
+        <input id="accessCode" class="text grow" type="password" placeholder="导航访问码" />
+      </div>
+      <div class="row" style="margin-top:8px">
+        <input id="hostname" class="text grow" placeholder="主机名（留空则自动识别）" />
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button id="btnPing" class="btn">测试连接</button>
+      </div>
+      <div id="conn" class="status">本机：读取中</div>
+
+      <div class="row" style="margin-top:12px">
+        <span class="note">自动同步</span>
+        <select id="syncInterval" class="text select">
+          <option value="off">关闭</option>
+          <option value="hour">每小时</option>
+          <option value="day">每天</option>
+        </select>
+      </div>
+      <div class="foot-note">开启后由后台定时触发，自动扫描并只传新增书签。</div>
+
+      <div class="divider"></div>
+
+      <div class="row">
+        <button id="btnScan" class="btn btn-primary">扫描浏览器</button>
+        <span class="note">只读取当前浏览器 Profile</span>
+      </div>
+      <div id="profiles" class="profiles"></div>
+
+      <div class="summary">
+        <div><div id="newCount" class="big">0</div><div class="note">本次新增</div></div>
+        <div><div id="skipCount" class="big">0</div><div class="note">本机已传</div></div>
+        <label class="check"><input id="forceFull" type="checkbox" /> 忽略本机记录，全量重传</label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button id="btnRetry" class="btn" hidden>继续上次上传</button>
+        <div class="grow"></div>
+        <button id="btnUpload" class="btn btn-primary" disabled>确认上传</button>
+      </div>
+      <div class="foot-note">同一台电脑会记住已上传的网址，只传新增项。</div>
+      <div class="foot-note">
+        <span id="forgetTip">清除后下次会全量重传。</span>
+        <button id="btnForget" class="link">清除本机记录</button>
+      </div>
+      <div class="foot-note muted">多 Profile 提示：当前只读取本浏览器 Profile，多账户需在每个 Profile 分别安装本扩展。</div>
+
+      <div id="message" class="msg" hidden></div>
+    </section>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

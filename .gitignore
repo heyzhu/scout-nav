@@ -1,0 +1,37 @@
+# 运行时数据
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# 构建产物
+web/dist/
+dist/
+web/node_modules/
+node_modules/
+agent/src-tauri/target/
+agent/src-tauri/gen/
+*.tsbuildinfo
+agent/dist/
+agent/installer-build/
+fpk/
+agent/node_modules/
+.tools/
+scout-nav
+scout-nav.exe
+scout-nav-*
+dbpatch-*
+*.7z
+
+# 客户端成品：体积大，不进仓库；打包镜像时从本地 release/ 读取
+release/*
+!release/.gitkeep
+!release/README.md
+
+# 临时与归档
+_archive/
+.workbuddy/
+.idea/
+.vscode/
+*.log
+.DS_Store

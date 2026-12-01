@@ -1,0 +1,30 @@
+services:
+  scout-nav:
+    image: ${IMAGE:-scout-nav}:${TAG:-latest}
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VERSION: ${AGENT_VERSION:-0.4.3}
+    container_name: scout-nav
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      PORT: "8080"
+      BASE_URL: "${BASE_URL:-http://localhost:8080}"
+      SESSION_TTL: "${SESSION_TTL:-7}"
+      AGENT_VERSION: "${AGENT_VERSION:-0.4.3}"
+      TZ: "${TZ:-Asia/Shanghai}"
+    volumes:
+      # 数据库、图标、客户端安装包都在这里，务必保留
+      - scout-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O-", "http://127.0.0.1:8080/api/health"]
+      interval: 30s
+      timeout: 3s
+      start_period: 15s
+      retries: 3
+
+volumes:
+  scout-data:

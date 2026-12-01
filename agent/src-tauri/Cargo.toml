@@ -1,0 +1,22 @@
+[package]
+name = "scout-agent"
+version = "0.4.3"
+description = "斥候桌面客户端"
+authors = ["Scout Nav"]
+edition = "2021"
+
+[lib]
+name = "scout_agent_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", features = ["json"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+dirs = "5"
+tauri-plugin-dialog = "2"

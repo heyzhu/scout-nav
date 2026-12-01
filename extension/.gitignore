@@ -1,0 +1,3 @@
+# 构建生成目录
+packages/*/_shared/
+dist/
