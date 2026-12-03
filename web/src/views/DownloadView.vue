@@ -31,7 +31,7 @@ async function copy(text: string) {
       <div class="release-head">
         <div class="version-mark">{{ release.version }}</div>
         <div>
-          <h1 class="page-title">斥候 · Windows 客户端</h1>
+          <h1 class="page-title">斥候 · Windows 客户端<span class="side-note">只能获取未登录浏览器的书签</span></h1>
           <div class="page-sub">发布于 {{ release.published_at || '—' }}</div>
         </div>
       </div>
@@ -60,7 +60,7 @@ async function copy(text: string) {
       <div class="release-head">
         <div class="version-mark">扩展</div>
         <div>
-          <h1 class="page-title">浏览器扩展</h1>
+          <h1 class="page-title">浏览器扩展<span class="side-note">可获取浏览器账号内书签</span></h1>
           <div class="page-sub">自动收集浏览器书签并上传到本站，支持 Chrome / Edge 与 Firefox</div>
         </div>
       </div>
@@ -69,20 +69,22 @@ async function copy(text: string) {
           <div class="ext-icon">◈</div>
           <div class="ext-main">
             <div class="ext-name">Chromium 系（Chrome / Edge / 360 / QQ）</div>
-            <div class="ext-desc">Manifest V3 · 三步配置 · 定时同步</div>
+            <div class="ext-desc">Manifest V3 · 定时同步</div>
           </div>
-          <a class="btn btn-primary" :href="withBase('/extensions/scout-bookmark-chromium.zip')" download>下载</a>
+          <div class="ext-actions">
+            <a class="btn btn-primary" :href="withBase('/extensions/scout-bookmark-chromium.zip')" download>下载 zip</a>
+          </div>
         </div>
         <div class="ext-item">
           <div class="ext-icon">◈</div>
           <div class="ext-main">
             <div class="ext-name">Firefox</div>
-            <div class="ext-desc">Manifest V3 · 三步配置 · 定时同步</div>
+            <div class="ext-desc">Manifest V3 · 定时同步</div>
           </div>
-          <a class="btn btn-primary" :href="withBase('/extensions/scout-bookmark-firefox.zip')" download>下载</a>
+          <a class="btn btn-primary" :href="withBase('/extensions/scout-bookmark-firefox.zip')" download>下载 zip</a>
         </div>
       </div>
-      <div class="ext-tip">安装：浏览器扩展页开启「开发者模式」→「加载已解压的扩展程序」→ 选择解压后的文件夹；首次打开填写本站地址与访问码，按引导完成连接。多账号需在每个 Profile 分别安装。</div>
+      <div class="ext-tip">安装：解压后打开浏览器扩展页，开启「开发者模式」点「加载已解压的扩展程序」选择解压出的文件夹（Firefox 用「从文件附加附加组件」选择 zip）。首次打开填写本站地址与访问码，按引导完成连接。多账号需在每个 Profile 分别安装。</div>
     </div>
   </div>
 </template>
@@ -103,6 +105,8 @@ async function copy(text: string) {
 .asset-name { font-weight: 620; }
 .asset-sha { color: var(--muted); font-size: 11px; margin-top: 3px; }
 .asset-sha code { font-family: ui-monospace, monospace; word-break: break-all; }
+.page-title { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+.side-note { font-size: 11px; font-weight: 400; color: var(--muted); border: 1px solid var(--line); border-radius: 20px; padding: 2px 9px; background: var(--panel-soft); }
 .ext-card { margin-top: 18px; }
 .ext-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
 .ext-item { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--panel-soft); }
@@ -110,6 +114,7 @@ async function copy(text: string) {
 .ext-main { flex: 1; min-width: 0; }
 .ext-name { font-size: 13px; font-weight: 620; }
 .ext-desc { color: var(--muted); font-size: 11px; margin-top: 3px; }
+.ext-actions { display: flex; gap: 8px; flex: 0 0 auto; }
 .ext-tip { margin-top: 14px; color: var(--muted); font-size: 11.5px; line-height: 1.7; }
 @media (max-width: 900px) { .asset { flex-wrap: wrap; } .ext-item { flex-wrap: wrap; } .ext-item .btn { width: 100%; } }
 </style>

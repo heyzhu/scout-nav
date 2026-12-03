@@ -45,4 +45,9 @@ PY
   echo "已生成：$ZIP"
 done
 
-echo "构建完成，产物目录：$DIST"
+# 同步到前端 public 目录：vite build 会原样拷进 web/dist/extensions/，
+# 这样下载页 /extensions/ 下的产物始终与 extension/dist 一致。
+mkdir -p "$ROOT/../web/public/extensions"
+cp -f "$DIST"/scout-bookmark-*.zip "$ROOT/../web/public/extensions/"
+
+echo "构建完成，产物目录：$DIST（已同步到 web/public/extensions/）"

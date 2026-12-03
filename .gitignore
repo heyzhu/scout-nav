@@ -35,3 +35,6 @@ _archive/
 .vscode/
 *.log
 .DS_Store
+
+# 本地演示环境（应用商店截图用）
+demo/

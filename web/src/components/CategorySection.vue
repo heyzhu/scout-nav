@@ -53,8 +53,12 @@ onMounted(() => {
       const ids = Array.from((evt.to as HTMLElement).children)
         .map(el => Number((el as HTMLElement).dataset.id))
         .filter(n => n > 0)
-      const from = Number((evt.from as HTMLElement).dataset.cat)
-      emit('reorderCards', props.category.id, ids, from === props.category.id ? null : from)
+      // onEnd 只会在「拖拽起始列表」的 Sortable 实例上触发，props.category.id
+      // 恒等于来源分类。目标/来源必须从 evt.to / evt.from 上的 data-cat 取，
+      // 否则跨分类拖拽会被当成源分类内部排序，卡片刷新后弹回原分类。
+      const toCat = Number((evt.to as HTMLElement).dataset.cat)
+      const fromCat = Number((evt.from as HTMLElement).dataset.cat)
+      emit('reorderCards', toCat, ids, fromCat === toCat ? null : fromCat)
     },
   })
 })

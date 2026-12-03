@@ -528,37 +528,43 @@ async function paletteAdd() {
 
     <div class="modal-backdrop" v-if="downloadOpen" @click.self="downloadOpen = false">
       <div class="modal" style="max-width:600px">
-        <h3>斥候 · Windows 客户端</h3>
-        <div v-if="releaseLoading" class="loading"><span class="spin"></span>加载中</div>
-        <div v-else-if="release">
-          <div class="dl-version">版本 {{ release.version }}<span v-if="release.published_at"> · {{ release.published_at }}</span></div>
-          <div v-if="!release.assets.length && !release.file_name" class="dl-empty">客户端尚未发布</div>
-          <div v-for="f in release.assets" :key="f.id" class="dl-asset">
-            <div class="dl-main">
-              <div class="dl-name">{{ f.label || '客户端' }} · {{ f.file_name }}</div>
-              <div class="dl-meta">{{ sizeText(f.size) }}<span v-if="f.sha256"> · SHA-256 <code>{{ f.sha256.slice(0, 16) }}…</code></span></div>
+        <h3>下载斥候</h3>
+
+        <div class="dl-sec">
+          <div class="dl-sec-title">Windows 客户端<span class="dl-side-note">只能获取未登录浏览器的书签</span></div>
+          <div v-if="releaseLoading" class="loading"><span class="spin"></span>加载中</div>
+          <div v-else-if="release">
+            <div class="dl-version">版本 {{ release.version }}<span v-if="release.published_at"> · {{ release.published_at }}</span></div>
+            <div v-if="!release.assets.length && !release.file_name" class="dl-empty">客户端尚未发布</div>
+            <div v-for="f in release.assets" :key="f.id" class="dl-asset">
+              <div class="dl-main">
+                <div class="dl-name">{{ f.label || '客户端' }} · {{ f.file_name }}</div>
+                <div class="dl-meta">{{ sizeText(f.size) }}<span v-if="f.sha256"> · SHA-256 <code>{{ f.sha256.slice(0, 16) }}…</code></span></div>
+              </div>
+              <button v-if="f.sha256" class="btn btn-sm" @click="copySha(f.sha256)">校验值</button>
+              <a class="btn btn-primary btn-sm" :href="downloadUrl(f.file_name)">下载</a>
             </div>
-            <button v-if="f.sha256" class="btn btn-sm" @click="copySha(f.sha256)">校验值</button>
-            <a class="btn btn-primary btn-sm" :href="downloadUrl(f.file_name)">下载</a>
+            <div v-if="release.file_name && !release.assets.length" class="dl-asset">
+              <div class="dl-main"><div class="dl-name">{{ release.file_name }}</div></div>
+              <a class="btn btn-primary btn-sm" :href="downloadUrl(release.file_name)">下载</a>
+            </div>
+            <div class="dl-tip">免安装版解压后双击 scout-agent.exe 运行；首次使用填写服务端地址与访问码。</div>
           </div>
-          <div v-if="release.file_name && !release.assets.length" class="dl-asset">
-            <div class="dl-main"><div class="dl-name">{{ release.file_name }}</div></div>
-            <a class="btn btn-primary btn-sm" :href="downloadUrl(release.file_name)">下载</a>
-          </div>
-          <div class="dl-tip">免安装版解压后双击 scout-agent.exe 运行；首次使用填写服务端地址与访问码。</div>
         </div>
-        <div class="dl-ext">
-          <div class="dl-ext-title">浏览器扩展</div>
+
+        <div class="dl-sec">
+          <div class="dl-sec-title">浏览器扩展<span class="dl-side-note">可获取浏览器账号内书签</span></div>
           <div class="dl-ext-row">
             <span>Chromium 系（Chrome / Edge）</span>
-            <a class="btn btn-sm btn-primary" :href="withBase('/extensions/scout-bookmark-chromium.zip')" download>下载</a>
+            <a class="btn btn-sm btn-primary" :href="withBase('/extensions/scout-bookmark-chromium.zip')" download>下载 zip</a>
           </div>
           <div class="dl-ext-row">
             <span>Firefox</span>
-            <a class="btn btn-sm btn-primary" :href="withBase('/extensions/scout-bookmark-firefox.zip')" download>下载</a>
+            <a class="btn btn-sm btn-primary" :href="withBase('/extensions/scout-bookmark-firefox.zip')" download>下载 zip</a>
           </div>
-          <div class="dl-tip">扩展页开启开发者模式 → 加载已解压的扩展程序；首次打开填本站地址与访问码。</div>
+          <div class="dl-tip">解压后打开浏览器扩展页，开启「开发者模式」点「加载已解压的扩展程序」选择解压出的文件夹；Firefox 用「从文件附加附加组件」选择 zip。首次打开填本站地址与访问码。</div>
         </div>
+
         <div class="modal-foot"><button class="btn" @click="downloadOpen = false">关闭</button></div>
       </div>
     </div>
@@ -704,8 +710,10 @@ async function paletteAdd() {
 .dl-meta { color: var(--muted); font-size: 11px; margin-top: 3px; }
 .dl-meta code { font-family: ui-monospace, monospace; }
 .dl-tip { margin-top: 14px; color: var(--muted); font-size: 11.5px; line-height: 1.6; }
-.dl-ext { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
-.dl-ext-title { font-size: 12.5px; font-weight: 650; margin-bottom: 8px; }
+.dl-sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.dl-sec:first-of-type { margin-top: 4px; padding-top: 0; border-top: 0; }
+.dl-sec-title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 13px; font-weight: 650; margin-bottom: 8px; }
+.dl-side-note { font-weight: 400; font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 20px; padding: 1px 8px; background: var(--panel-soft); }
 .dl-ext-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; font-size: 12.5px; }
 .dl-ext-row .dl-tip { margin-top: 8px; }
 .dup-hint { color: var(--muted); font-size: 12px; margin: -8px 0 14px; }
